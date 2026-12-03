@@ -1,36 +1,25 @@
 #include <iostream>
 #include <string>
-#include <algorithm>
-#include <cctype>
 
-bool isPalindrome(const std::string& text) {
-    // Очистка: только буквы и цифры, нижний регистр
-    std::string cleaned;
-    for (char c : text) {
-        if (std::isalnum(static_cast<unsigned char>(c))) {
-            cleaned += std::tolower(static_cast<unsigned char>(c));
+std::string caesarCipher(const std::string& text, int shift) {
+    std::string result = text;
+    for (char& c : result) {
+        if (std::isalpha(static_cast<unsigned char>(c))) {
+            char base = std::isupper(static_cast<unsigned char>(c)) ? 'A' : 'a';
+            c = (c - base + shift % 26 + 26) % 26 + base;
         }
     }
-
-    // Сравнение с перевером
-    std::string reversed = cleaned;
-    std::reverse(reversed.begin(), reversed.end());
-    return cleaned == reversed;
+    return result;
 }
 
 int main() {
-    std::string tests[] = {
-        "A roza upala na lapu Azora",
-        "Madam, I'm Adam",
-        "Hello, World!",
-        "12321",
-        "racecar"
-    };
+    std::string original = "Hello, World!";
+    std::string encrypted = caesarCipher(original, 3);
+    std::string decrypted = caesarCipher(encrypted, -3);
 
-    for (const auto& text : tests) {
-        std::cout << "\"" << text << "\" - "
-                  << (isPalindrome(text) ? "палиндром" : "не палиндром")
-                  << "\n";
-    }
+    std::cout << "Оригинал: " << original << "\n";
+    std::cout << "Зашифровано: " << encrypted << "\n"; // Khoor, Zruog!
+    std::cout << "Расшифровано: " << decrypted << "\n"; // Hello, World!
+
     return 0;
 }
