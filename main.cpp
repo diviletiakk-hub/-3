@@ -1,20 +1,20 @@
 #include <iostream>
-#include <cmath>
 
-bool isPrime(int n) {
-    if (n < 2) return false;
-    for (int i = 2; i <= std::sqrt(n); ++i) {
-        if (n % i == 0) return false;
+long long factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+
+long long factorialIter(int n) {
+    long long result = 1;
+    for (int i = 1; i <= n; ++i) {
+        result *= i;
     }
-    return true;
+    return result;
 }
 
 int main() {
-    for (int num = 1; num < 20; ++num) {
-        if (isPrime(num)) {
-            std::cout << num << " ";
-        }
-    }
-    std::cout << "\n";
+    std::cout << factorial(5) << "\n";     // 120
+    std::cout << factorialIter(5) << "\n"; // 120
     return 0;
 }
