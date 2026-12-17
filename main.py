@@ -1,39 +1,20 @@
-def sum_digits(n: int) -> int:
-    """Сумма цифр числа."""
-    if n < 10:
-        return n
-    return n % 10 + sum_digits(n // 10)
+def gcd(a: int, b: int) -> int:
+    """НОД двух чисел (алгоритм Евклида)."""
+    while b != 0:
+        a, b = b, a % b
+    return a
 
-def reverse_string(s: str) -> str:
-    """Переворот строки."""
-    if len(s) <= 1:
-        return s
-    return reverse_string(s[1:]) + s[0]
+def lcm(a: int, b: int) -> int:
+    """НОК двух чисел."""
+    return abs(a * b) // gcd(a, b)
 
-def is_palindrome(s: str) -> bool:
-    """Проверка палиндрома."""
-    if len(s) <= 1:
-        return True
-    if s[0] != s[-1]:
+def is_perfect(n: int) -> bool:
+    """Проверяет, является ли число совершенным."""
+    if n < 2:
         return False
-    return is_palindrome(s[1:-1])
+    divisors_sum = sum(i for i in range(1, n) if n % i == 0)
+    return divisors_sum == n
 
-def binary_search(arr, target, low=0, high=None):
-    """Бинарный поиск."""
-    if high is None:
-        high = len(arr) - 1
-    if low > high:
-        return -1
-    mid = (low + high) // 2
-    if arr[mid] == target:
-        return mid
-    elif arr[mid] < target:
-        return binary_search(arr, target, mid + 1, high)
-    else:
-        return binary_search(arr, target, low, mid - 1)
-
-# Тесты
-print(sum_digits(12345))      # 15
-print(reverse_string("Python"))  # nohtyP
-print(is_palindrome("racecar"))  # True
-print(binary_search([1,2,3,4,5], 3))  # 2
+print(gcd(48, 18))
+print(lcm(4, 6))
+print(is_perfect(28))
