@@ -1,20 +1,31 @@
-def gcd(a: int, b: int) -> int:
-    """НОД двух чисел (алгоритм Евклида)."""
-    while b != 0:
-        a, b = b, a % b
-    return a
+def is_palindrome(text): #Проверяет, является ли строка палиндромом
+    cleaned = text.lower().replace(" ", "")
+    return cleaned == cleaned[::-1]
 
-def lcm(a: int, b: int) -> int:
-    """НОК двух чисел."""
-    return abs(a * b) // gcd(a, b)
 
-def is_perfect(n: int) -> bool:
-    """Проверяет, является ли число совершенным."""
-    if n < 2:
-        return False
-    divisors_sum = sum(i for i in range(1, n) if n % i == 0)
-    return divisors_sum == n
+def is_anagram(text1, text2): #Проверяет, являются ли две строки анаграммами
+    s1 = sorted(text1.lower().replace(" ", "")) 
+    s2 = sorted(text2.lower().replace(" ", "")) 
+    return s1 == s2
 
-print(gcd(48, 18))
-print(lcm(4, 6))
-print(is_perfect(28))
+
+def count_words(text):
+    return len(text.split()) #Возвращает количество слов в строке
+
+if __name__ == "__main__":
+    text = input("Введите строку для проверки на палиндром: ")
+    if is_palindrome(text):
+        print("Да, это палиндром")
+    else:
+        print("Нет, это не палиндром")
+
+    word1 = input("Введите первое слово для проверки на анаграмму: ")
+    word2 = input("Введите второе слово для проверки на анаграмму: ")
+    if is_anagram(word1, word2):
+        print("Да, это анаграммы")
+    else:
+        print("Нет, это не анаграммы")
+
+    print("\n=== Подсчёт слов ===")
+    sentence = input("Введите предложение для подсчёта слов: ")
+    print("Количество слов:", count_words(sentence))
